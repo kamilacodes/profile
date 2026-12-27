@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+*.log
+.DS_Store
+
+# Design-lint output
+.hallmark
+.impeccable
