@@ -14,7 +14,8 @@ writeFileSync(
   'dist/index.html',
   html
     .replace('<!--app-->', () => render())
-    .replaceAll('content="/og.png"', `content="${process.env.SITE_URL ?? ''}${base}og.png"`)
+    // Vite has already added the base path; link previews need the full address.
+    .replace(`content="${base}og.png"`, `content="${process.env.SITE_URL ?? ''}${base}og.png"`)
     .replace('</title>', `</title>\n    <link rel="preload" as="font" type="font/woff2" href="${base}assets/${font}" crossorigin />`),
 )
 rmSync('dist-ssr', { recursive: true })
